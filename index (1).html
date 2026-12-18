@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Belajar Bahasa Bisnis Untuk Industry Otomotif</title>
+<meta name="claude:search" content="Aplikasi belajar tingkat pemula untuk bahasa Jepang, Mandarin, dan Inggris untuk dunia kerja di perusahaan otomotif, dalam bahasa Indonesia, dengan tombol untuk berpindah bahasa. Sebelas modul bertahap dari salam dan keigo sampai produksi, kaizen, Toyota Production System, rapat, pengadaan dan pengembangan mobil. Ada diagram mobil berlabel, alur proses pabrik, kartu kosakata dengan suara, flashcard dan kuis, dengan progres tersimpan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&family=Outfit:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111418);--ink:light-dark(#16181c,#eef0f3);--mute:light-dark(#5b6470,#a2abb5);--line:light-dark(#e2e5e9,#2a3038);--panel:light-dark(#f3f4f6,#1a1f25);--steel:#1c2530;--red:light-dark(#163f8f,#5b8cff);--redbg:light-dark(#e6efff,#13213a);--gold:#ffc83d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans JP","Noto Sans SC","Hiragino Sans","Yu Gothic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,"Noto Sans JP",sans-serif;line-height:1.08;margin:0}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn{min-height:44px;padding:10px 18px;border-radius:10px;font-weight:700;background:var(--red);color:#fff}
+.btn.ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+.btn.ok{background:#0f8a55;color:#fff}
+.scroll,pre{overflow-x:auto}
+
+/* hero */
+.hero{background:var(--steel);color:#f2f4f7}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,40px);align-items:center}
+.hero h1{font-size:clamp(34px,4.6vw,52px)}
+.hero h1 small{display:block;font:500 clamp(18px,2vw,22px)/1.3 "Noto Sans JP";color:#a8c5ff;margin-top:10px}
+.hero p{color:#c8d0d9;max-width:44ch}
+.lang{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:440px;margin:18px 0 6px}
+.lang button{min-height:56px;border-radius:12px;background:#26323f;color:#fff;font:700 20px "Noto Sans JP","Noto Sans SC",sans-serif;border:2px solid transparent}
+.lang button small{display:block;font:500 13px "Noto Sans JP",sans-serif;color:#a9b4c0}
+.lang button.on{background:var(--red);border-color:#fff}
+.lang button.on small{color:#dbe7ff}
+:root[lang=zh-Hans] body{font-family:"Noto Sans SC","Noto Sans JP",sans-serif}
+.meter{margin:18px 0 8px;height:10px;border-radius:6px;background:#334150;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--gold);border-radius:6px;transition:width .4s}
+.stat{display:flex;gap:24px;flex-wrap:wrap;margin:6px 0 18px}
+.stat b{display:block;font:700 30px/1 Outfit,sans-serif;color:#fff}
+.stat span{font-size:13px;color:#a9b4c0}
+.how{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;font-size:14px;color:#c8d0d9}
+.how span{background:#26323f;border-radius:20px;padding:4px 12px}
+.carbox{background:linear-gradient(#24303d,#1a222c);border-radius:18px;padding:8px}
+#car{width:100%;height:auto;display:block}
+#car .chip{cursor:pointer}
+#car .chip rect{fill:#fff;transition:fill .2s}
+#car .chip text{fill:#16181c;font:700 15px "Noto Sans JP","Noto Sans SC",sans-serif}
+#car .chip.on rect{fill:var(--gold)}
+#car .chip:focus-visible rect{stroke:var(--gold);stroke-width:3}
+.carinfo{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:10px 12px 6px;color:#fff}
+.carinfo .k{font:700 30px/1.1 "Noto Sans JP"}
+.carinfo .r{color:#c8d0d9;font-size:14px}
+.carinfo .m{font-weight:700;color:var(--gold)}
+
+/* roadmap */
+.road h2,.mod h2{font-size:clamp(26px,3vw,36px)}
+.roadhead{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.search{position:relative;width:min(360px,100%)}
+.search input{width:100%;min-height:44px;font:16px "Noto Sans JP",sans-serif;padding:8px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+#res{display:grid;gap:6px;margin-bottom:14px}
+#res button{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;text-align:left;padding:10px 14px;border-radius:10px;background:var(--panel);min-height:44px}
+#res b{font-size:18px}
+#res small{color:var(--mute)}
+.steps{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.step{display:flex;gap:12px;align-items:center;text-align:left;padding:12px;border-radius:14px;background:var(--panel);border:2px solid transparent;min-height:84px}
+.step.on{border-color:var(--red);background:var(--redbg)}
+.step .ic{flex:none;width:52px;height:52px;border-radius:12px;background:var(--steel);color:#fff;display:grid;place-items:center;font:700 26px "Noto Sans JP"}
+.step.done .ic{background:#0f8a55}
+.step b{display:block;font-size:15px;line-height:1.3}
+.step small{display:block;color:var(--mute);font-size:13px}
+.step .bar{height:5px;background:var(--line);border-radius:3px;margin-top:6px}
+.step .bar i{display:block;height:100%;background:var(--red);border-radius:3px}
+
+/* module */
+.mod{border-top:1px solid var(--line)}
+.modhead{display:flex;gap:18px;align-items:center;margin-bottom:8px}
+.modhead .big{flex:none;width:76px;height:76px;border-radius:16px;background:var(--red);color:#fff;display:grid;place-items:center;font:700 42px "Noto Sans JP"}
+.modhead small{color:var(--red);font-weight:700;font-size:15px}
+.lead{color:var(--mute);max-width:70ch;margin:8px 0 22px}
+.visual{background:var(--panel);border-radius:16px;padding:clamp(14px,2.5vw,26px);margin-bottom:26px}
+.visual h3{font-size:19px;margin-bottom:4px}
+.visual .note{color:var(--mute);font-size:14px;margin:0 0 14px}
+table{border-collapse:collapse;width:100%}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:14px;color:var(--mute);font-weight:500}
+td .jp{font-weight:700;font-size:17px}
+td small{display:block;color:var(--mute);font-size:13px}
+.ladder{display:grid;gap:6px;justify-items:center}
+.ladder div{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;padding:10px 16px;border-radius:10px;background:var(--steel);color:#fff}
+.ladder div:first-child{background:var(--red)}
+.ladder b{font-size:19px}
+.ladder span{font-size:14px;color:#cfd6de}
+.flow{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;counter-reset:f}
+.flow div{flex:1 1 120px;position:relative;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:12px;text-align:center}
+.flow div b{display:block;font-size:22px}
+.flow div small{display:block;color:var(--mute);font-size:13px}
+.flow div em{display:block;font-style:normal;font-weight:700;font-size:14px;color:var(--red)}
+.flow div:not(:last-child)::after{content:"";position:absolute;right:-9px;top:50%;width:10px;height:10px;border-top:2.5px solid var(--red);border-right:2.5px solid var(--red);transform:translateY(-50%) rotate(45deg);z-index:1;background:var(--panel)}
+.loop{margin-top:10px;font-weight:700;color:var(--red);font-size:14px}
+.five{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.five div{aspect-ratio:1;border-radius:50%;background:var(--steel);color:#fff;display:grid;place-content:center;text-align:center;padding:6px}
+.five div:nth-child(odd){background:var(--red)}
+.five b{font-size:clamp(20px,3.4vw,34px);line-height:1.1}
+.five small{font-size:13px;color:#e8ecf0}
+.fivecap{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:8px;text-align:center;font-size:13px;color:var(--mute)}
+@media(max-width:560px){.five,.fivecap{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.mail{background:var(--bg);border:1.5px solid var(--line);border-radius:12px;overflow:hidden}
+.mail div{display:grid;grid-template-columns:150px minmax(0,1fr);border-bottom:1px solid var(--line)}
+.mail div:last-child{border-bottom:0}
+.mail span{background:var(--redbg);color:var(--red);font-weight:700;font-size:14px;padding:10px 12px}
+.mail p{margin:0;padding:10px 14px}
+.mail p small{display:block;color:var(--mute);font-size:13px}
+@media(max-width:560px){.mail div{grid-template-columns:minmax(0,1fr)}}
+
+/* tabs */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:2px solid var(--line);margin-bottom:18px}
+.tabs button{min-height:44px;padding:8px 16px;font-weight:700;color:var(--mute);border-bottom:3px solid transparent;margin-bottom:-2px}
+.tabs button.on{color:var(--red);border-color:var(--red)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.card{border:1.5px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:2px}
+.card.known{border-color:#0f8a55;background:light-dark(#ecf8f2,#12271e)}
+.card .k{font:700 26px/1.25 "Noto Sans JP"}
+.card .kana{color:var(--mute);font-size:14px}
+.card .ro{font-style:italic;color:var(--red);font-size:14px}
+.card .m{font-weight:500;margin-top:4px;flex:1}
+.card .row{display:flex;gap:8px;margin-top:10px}
+.say{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:6px 12px;border-radius:10px;background:var(--panel);font-weight:700;font-size:14px}
+.say svg{width:18px;height:18px}
+.mark{min-height:44px;padding:6px 12px;border-radius:10px;border:1.5px solid var(--line);font-weight:700;font-size:14px}
+.card.known .mark{background:#0f8a55;color:#fff;border-color:#0f8a55}
+.phr{display:grid;gap:10px}
+.phr div{display:flex;gap:14px;align-items:center;padding:14px;border-radius:12px;background:var(--panel);flex-wrap:wrap}
+.phr p{margin:0;flex:1 1 260px}
+.phr b{font-size:18px;display:block}
+.phr i{color:var(--red);font-size:14px;display:block}
+.phr span{color:var(--mute)}
+.flash{max-width:560px;margin:0 auto;text-align:center}
+.fc{width:100%;min-height:240px;border-radius:18px;background:var(--steel);color:#fff;display:grid;place-content:center;padding:20px;gap:6px}
+.fc .k{font:700 clamp(40px,8vw,60px)/1.2 "Noto Sans JP"}
+.fc .hint{color:#a9b4c0;font-size:14px}
+.fc .ans{color:var(--gold);font-weight:700;font-size:20px}
+.fc .kana{color:#d5dce3}
+.fbtns{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.cnt{color:var(--mute);font-size:14px;margin:10px 0}
+.quiz{max-width:640px}
+.qq{font:700 clamp(28px,5vw,40px)/1.25 "Noto Sans JP";margin:8px 0 16px}
+.opts{display:grid;gap:8px}
+.opts button{min-height:52px;text-align:left;padding:10px 16px;border-radius:12px;border:1.5px solid var(--line);font-size:17px}
+.opts button.right{background:#0f8a55;color:#fff;border-color:#0f8a55}
+.opts button.wrong{background:var(--red);color:#fff;border-color:var(--red)}
+.score{font:700 48px/1 Outfit,sans-serif;color:var(--red)}
+.house{max-width:760px;margin:0 auto;display:grid;gap:6px}
+.house .roof{background:var(--red);color:#fff;clip-path:polygon(50% 0,100% 100%,0 100%);text-align:center;padding:48px 18% 14px;font-size:15px}
+.house .pillars{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,1fr);gap:6px}
+.house .pillars>div,.house .base>div{background:var(--steel);color:#fff;border-radius:8px;padding:14px 10px;text-align:center}
+.house .pillars b{display:block;font-size:18px}
+.house small{display:block;font-size:13px;color:#cfd6de}
+.house .core{background:var(--bg)!important;color:var(--ink)!important;border:1.5px dashed var(--line);display:grid;place-content:center;font-weight:700}
+.house .core small{color:var(--mute)}
+.house .base{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.house .base>div{background:#3a4654}
+.house .base b{display:block;font-size:17px}
+.waste{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:10px}
+.waste div{background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer}
+.waste span{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--red);color:#fff;font-weight:700;font-size:13px}
+.waste b{display:block;font-size:17px;margin-top:4px}
+.waste small{color:var(--mute);font-size:13px}
+@media(max-width:560px){.house .pillars{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.house .core{display:none!important}}
+footer{background:var(--steel);color:#a9b4c0;font-size:14px}
+footer p{margin:0;max-width:80ch}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#16181c;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .3s;max-width:90vw}
+#toast.on{opacity:1}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+
+/* modern refresh */
+:root{--bg:light-dark(#f5f6fa,#0b0e13);--card:light-dark(#ffffff,#151a21);--panel:light-dark(#eceff4,#1b212a);--line:light-dark(#e3e6ed,#262d38);--shadow:0 1px 2px rgba(16,24,40,.05),0 10px 28px -8px rgba(16,24,40,.12);--night:#0d1218}
+body{font-family:"Plus Jakarta Sans","Noto Sans JP","Noto Sans SC",system-ui,sans-serif}
+h1,h2,h3{font-family:"Plus Jakarta Sans","Noto Sans JP","Noto Sans SC",sans-serif;font-weight:800;letter-spacing:-.02em}
+.top{position:sticky;top:0;z-index:30;background:rgba(13,18,24,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#fff;border-bottom:1px solid rgba(255,255,255,.08)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px max(5vw,16px);max-width:none}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:16px;letter-spacing:-.01em}
+.brand i{font-style:normal;width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,#1e4fa3,#0f2c6b);display:grid;place-items:center;font:700 17px "Noto Sans JP",sans-serif;box-shadow:0 4px 14px rgba(22,63,143,.45)}
+.top .lang{display:flex;gap:2px;margin:0;max-width:none;background:rgba(255,255,255,.08);padding:4px;border-radius:999px}
+.top .lang button{min-height:40px;border:0;border-radius:999px;background:transparent;font-size:15px;padding:6px 14px;display:flex;gap:6px;align-items:baseline;transition:background .2s}
+.top .lang button small{display:inline;font-size:12px}
+.top .lang button.on{background:#fff;color:#111}.top .lang button.on small{color:#5b6470}
+@media(max-width:520px){.top .lang button small{display:none}.brand span{display:none}}
+.hero{background:radial-gradient(900px 420px at 88% 10%,rgba(22,63,143,.34),transparent 62%),radial-gradient(700px 360px at -5% 110%,rgba(70,110,255,.2),transparent 60%),var(--night)}
+.hero h1{font-size:clamp(32px,4.4vw,50px)}
+.hero h1 small{display:inline-block;margin-top:16px;font:700 14px/1 "Plus Jakarta Sans",sans-serif;background:rgba(255,200,61,.14);color:var(--gold);padding:8px 14px;border-radius:999px;border:1px solid rgba(255,200,61,.3)}
+.hero p{color:#b9c3ce}
+.meter{height:8px;background:rgba(255,255,255,.1);border-radius:999px}
+.meter i{background:linear-gradient(90deg,#1e4fa3,#3a6fc4);border-radius:999px}
+.stat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 20px}
+.stat>div{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:12px 14px}
+.stat b{font:800 28px/1 "Plus Jakarta Sans",sans-serif;margin-bottom:4px}
+.how span{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);padding:6px 14px}
+.carbox{background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.1);border-radius:26px;padding:12px;box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
+.btn{border-radius:12px;background:linear-gradient(135deg,#1d4a9c,#173a80);box-shadow:0 8px 20px -6px rgba(22,63,143,.55);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 12px 24px -8px rgba(22,63,143,.6)}
+.btn.ghost{background:var(--card);box-shadow:var(--shadow);border:1px solid var(--line)}
+.btn.ok{background:linear-gradient(135deg,#17a866,#0c7a48);box-shadow:0 8px 20px -6px rgba(15,138,85,.5)}
+.search input{border-radius:999px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);padding-inline:18px}
+#res button{background:var(--card);box-shadow:var(--shadow);border-radius:14px}
+.step{background:var(--card);box-shadow:var(--shadow);border:1.5px solid transparent;border-radius:18px;transition:transform .15s,border-color .15s}
+.step:hover{transform:translateY(-2px)}
+.step.on{border-color:var(--red);background:var(--card)}
+.step .ic{border-radius:14px;background:linear-gradient(135deg,#2b3644,#131920)}
+.step.on .ic{background:linear-gradient(135deg,#1e4fa3,#0f2c6b)}
+.step.done .ic{background:linear-gradient(135deg,#17a866,#0c7a48)}
+.step .bar{border-radius:999px;background:var(--panel)}.step .bar i{border-radius:999px;background:linear-gradient(90deg,#1e4fa3,#3a6fc4)}
+.mod{border-top:0}
+.modhead .big{border-radius:22px;background:linear-gradient(135deg,#1e4fa3,#0f2c6b);box-shadow:0 12px 26px -10px rgba(22,63,143,.6)}
+.visual{background:var(--card);box-shadow:var(--shadow);border:1px solid var(--line);border-radius:24px}
+.tabs{display:inline-flex;gap:2px;background:var(--panel);padding:4px;border-radius:999px;border-bottom:0;margin-bottom:20px;max-width:100%}
+.tabs button{border:0;border-radius:999px;margin:0;min-height:42px;padding:8px 18px;transition:background .2s}
+.tabs button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.14)}
+.card{background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:18px;padding:16px;transition:transform .15s}
+.card:hover{transform:translateY(-2px)}
+.card.known{border-color:#17a866}
+.say{background:var(--panel);border-radius:999px;padding-inline:14px}
+.mark{border-radius:999px}
+.card.known .mark{background:linear-gradient(135deg,#17a866,#0c7a48)}
+.phr div{background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:16px}
+.fc{border-radius:26px;background:radial-gradient(500px 220px at 80% 0%,rgba(22,63,143,.4),transparent 60%),var(--night);box-shadow:0 24px 50px -20px rgba(0,0,0,.5)}
+.opts button{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.flow div{background:var(--panel);border:0;border-radius:16px}
+.flow div:not(:last-child)::after{background:var(--card)}
+.mail{background:var(--card);border-radius:16px}
+.waste div{background:var(--panel);border:0;border-radius:14px}
+.ladder div{border-radius:12px}
+footer{background:var(--night)}
+@media(prefers-reduced-motion:reduce){.step:hover,.card:hover,.btn:hover{transform:none}}
+
+/* light only, no black backgrounds */
+:root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:light}
+.top{background:rgba(255,255,255,.88);color:var(--ink);border-bottom:1px solid var(--line)}
+.top .lang{background:var(--panel)}
+.top .lang button{color:var(--ink)}.top .lang button small{color:var(--mute)}
+.top .lang button.on{background:linear-gradient(135deg,#1d4a9c,#173a80);color:#fff}.top .lang button.on small{color:#dbe7ff}
+.hero{color:var(--ink);background:radial-gradient(900px 420px at 88% 0%,rgba(22,63,143,.10),transparent 62%),radial-gradient(700px 360px at -5% 110%,rgba(70,110,255,.09),transparent 60%),#ffffff;border-bottom:1px solid var(--line)}
+.hero p{color:#4a5360}
+#sub{color:var(--red)!important}
+.hero h1 small{background:#e6efff;color:#173a80;border-color:#bcd2fb}
+.meter{background:#e8ebf0}
+.stat>div{background:#fff;border:1px solid var(--line);box-shadow:var(--shadow)}
+.stat b{color:var(--ink)}.stat span{color:var(--mute)}
+.how{color:#4a5360}.how span{background:#f1f3f7;border:1px solid var(--line)}
+.carbox{background:linear-gradient(160deg,#eef3f9,#ffffff);border:1px solid var(--line);box-shadow:var(--shadow)}
+#car line{stroke:#8a94a0;stroke-opacity:1}
+#car .chip rect{stroke:#d3d8df;stroke-width:1.5}
+.carinfo{color:var(--ink)}.carinfo .r{color:var(--mute)}.carinfo .m{color:var(--red)}
+.carinfo .say{background:var(--panel)!important;color:var(--ink)!important}
+.step .ic{background:#e6efff;color:#173a80}
+.step.on .ic{background:linear-gradient(135deg,#1e4fa3,#0f2c6b);color:#fff}
+.step.done .ic{background:linear-gradient(135deg,#17a866,#0c7a48);color:#fff}
+.ladder div{background:#eef1f5;color:var(--ink)}.ladder span{color:var(--mute)}
+.ladder div:first-child{background:linear-gradient(135deg,#1e4fa3,#173a80);color:#fff}.ladder div:first-child span{color:#dbe7ff}
+.five div{background:linear-gradient(135deg,#2f5fb3,#1a3f8a)}.five div:nth-child(odd){background:linear-gradient(135deg,#1e4fa3,#0f2c6b)}
+.house .pillars>div{background:#eef4ff;color:var(--ink);border:1px solid #bcd2fb}
+.house .base>div{background:#eef1f5;color:var(--ink)}
+.house small{color:var(--mute)}
+.fc{background:radial-gradient(500px 220px at 80% 0%,rgba(22,63,143,.10),transparent 60%),#fff;color:var(--ink);border:1px solid var(--line);box-shadow:var(--shadow)}
+.fc .hint,.fc .kana{color:var(--mute)}.fc .ans{color:var(--red)}
+footer{background:#eef1f5;color:#4a5360;border-top:1px solid var(--line)}
+footer p[style]{color:var(--ink)!important}
+
+/* futuristic bubbles */
+:root{--gb:linear-gradient(135deg,rgba(30,79,163,.65),rgba(56,189,248,.55) 45%,rgba(30,79,163,.12));--glow:0 0 0 1px rgba(255,255,255,.7) inset,0 12px 32px -12px rgba(22,63,143,.38),0 0 22px -8px rgba(56,189,248,.35);--glass:rgba(255,255,255,.72)}
+.hero{background-image:linear-gradient(rgba(22,63,143,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(22,63,143,.05) 1px,transparent 1px),radial-gradient(900px 420px at 88% 0%,rgba(56,189,248,.16),transparent 62%),radial-gradient(700px 360px at -5% 110%,rgba(22,63,143,.12),transparent 60%);background-size:32px 32px,32px 32px,auto,auto;background-color:#fff}
+.card,.step,.stat>div,.visual,.phr div,.opts button,#res button,.carbox,.fc,.mail,.search input{border:1.5px solid transparent!important;background:linear-gradient(var(--glass),var(--glass)) padding-box,var(--gb) border-box!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:var(--glow)!important}
+.card,.step,.phr div,.opts button,#res button{transition:transform .18s,box-shadow .18s}
+.card:hover,.step:hover,.phr div:hover,.opts button:not([disabled]):hover,#res button:hover{transform:translateY(-3px);box-shadow:0 0 0 1px rgba(255,255,255,.8) inset,0 18px 40px -14px rgba(22,63,143,.45),0 0 30px -6px rgba(56,189,248,.55)!important}
+.step.on{background:linear-gradient(#f2f7ff,#f2f7ff) padding-box,linear-gradient(135deg,#163f8f,#38bdf8) border-box!important;box-shadow:0 0 0 1px rgba(255,255,255,.8) inset,0 0 0 4px rgba(56,189,248,.15),0 14px 34px -12px rgba(22,63,143,.5)!important}
+.card.known{background:linear-gradient(#f1fbf6,#f1fbf6) padding-box,linear-gradient(135deg,#17a866,#5eead4) border-box!important}
+.opts button.right{background:linear-gradient(135deg,#17a866,#0c7a48) padding-box,linear-gradient(135deg,#5eead4,#17a866) border-box!important;color:#fff}
+.opts button.wrong{background:linear-gradient(135deg,#e5484d,#b4232a) padding-box,linear-gradient(135deg,#ff8a8a,#e5484d) border-box!important;color:#fff}
+.step .ic,.modhead .big{background:linear-gradient(145deg,#2a63c9,#0f2c6b)!important;color:#fff!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 8px 20px -8px rgba(22,63,143,.7),0 0 18px -6px rgba(56,189,248,.6);position:relative;overflow:hidden}
+.step .ic::after,.modhead .big::after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(255,255,255,.35),transparent 45%);pointer-events:none}
+.step.done .ic{background:linear-gradient(145deg,#1fbf78,#0c7a48)!important}
+.say,.mark,.how span,.hero h1 small,.tabs,.top .lang{border:1.5px solid transparent!important;background:linear-gradient(rgba(255,255,255,.85),rgba(255,255,255,.85)) padding-box,var(--gb) border-box!important;box-shadow:0 0 14px -6px rgba(56,189,248,.55)}
+.hero h1 small{color:#163f8f!important}
+.say{color:#163f8f}
+.tabs button.on,.top .lang button.on{background:linear-gradient(135deg,#1e4fa3,#0f2c6b)!important;color:#fff!important;box-shadow:0 0 16px -4px rgba(56,189,248,.7),inset 0 1px 0 rgba(255,255,255,.3)}
+.top .lang button.on small{color:#cfe0ff!important}
+.btn{background:linear-gradient(135deg,#2a63c9,#0f2c6b);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 10px 24px -8px rgba(22,63,143,.7),0 0 22px -6px rgba(56,189,248,.6)}
+.btn.ghost{background:linear-gradient(var(--glass),var(--glass)) padding-box,var(--gb) border-box;border:1.5px solid transparent;color:var(--ink)}
+.stat b,.score{font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;background:linear-gradient(135deg,#163f8f,#2aa7e0);-webkit-background-clip:text;background-clip:text;color:transparent!important}
+.meter{height:10px;box-shadow:inset 0 1px 2px rgba(0,0,0,.08)}
+.meter i,.step .bar i{background:linear-gradient(90deg,#163f8f,#38bdf8);box-shadow:0 0 10px rgba(56,189,248,.7)}
+.flow div,.waste div,.house .pillars>div,.house .base>div{border:1.5px solid transparent!important;background:linear-gradient(#f4f8ff,#f4f8ff) padding-box,var(--gb) border-box!important}
+.house .core{background:#fff!important}
+.waste span,.five div{box-shadow:0 0 14px -4px rgba(56,189,248,.7)}
+.waste span{background:#6b7686}
+.five div{background:linear-gradient(145deg,#2a63c9,#0f2c6b)!important}
+.five div:nth-child(even){background:linear-gradient(145deg,#3aa0e6,#1e4fa3)!important}
+.ladder div{border:1.5px solid transparent;background:linear-gradient(#f4f8ff,#f4f8ff) padding-box,var(--gb) border-box}
+.ladder div:first-child{background:linear-gradient(135deg,#2a63c9,#0f2c6b);box-shadow:0 0 18px -6px rgba(56,189,248,.7)}
+#car .chip rect{stroke:#3a8ee0;stroke-width:1.5}
+#car .chip.on rect{fill:#e0f2ff;stroke:#163f8f}
+#car circle[r="4"]{fill:#38bdf8}
+@media(prefers-reduced-motion:reduce){.card:hover,.step:hover,.phr div:hover,.opts button:hover,#res button:hover{transform:none}}
+
+/* design options */
+.skin{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:22px;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.8);border:1.5px dashed #c9cfd8}
+.skin>span{font-weight:700;font-size:14px;color:#3b4452;margin-right:4px}
+.skin button{min-height:40px;padding:6px 14px;border-radius:999px;border:1.5px solid #c9d6ee;background:#fff;font-weight:700;font-size:14px}
+.skin button.on{background:linear-gradient(135deg,#1e4fa3,#0f2c6b);color:#fff;border-color:transparent}
+/* calmer roadmap + vocab */
+html[data-sk] .steps .step,html[data-sk] .cards .card{background:linear-gradient(#fff,#fff) padding-box,linear-gradient(#e3e6ed,#e3e6ed) border-box!important;box-shadow:0 1px 2px rgba(16,24,40,.04),0 8px 22px -12px rgba(16,24,40,.14)!important}
+html[data-sk] .steps .step:hover,html[data-sk] .cards .card:hover{background:linear-gradient(#fff,#fff) padding-box,linear-gradient(135deg,#c9d3e3,#9fb3d6) border-box!important;box-shadow:0 14px 30px -14px rgba(16,24,40,.25)!important}
+html[data-sk] .steps .step.on{background:linear-gradient(#fff,#fff) padding-box,linear-gradient(135deg,#1e4fa3,#38bdf8) border-box!important;box-shadow:0 12px 28px -14px rgba(22,63,143,.4)!important}
+html[data-sk] .cards .card.known{background:linear-gradient(#f3fbf7,#f3fbf7) padding-box,linear-gradient(#9fdcbc,#9fdcbc) border-box!important}
+html[data-sk] .steps .step .ic{background:#eef1f5!important;color:#1c2530!important;box-shadow:none!important}
+html[data-sk] .steps .step .ic::after{display:none}
+html[data-sk] .steps .step.on .ic{background:linear-gradient(145deg,#2a63c9,#0f2c6b)!important;color:#fff!important}
+html[data-sk] .steps .step.done .ic{background:linear-gradient(145deg,#1fbf78,#0c7a48)!important;color:#fff!important}
+.steps .step .bar i{background:#9aa6b8;box-shadow:none}
+.steps .step.on .bar i{background:linear-gradient(90deg,#163f8f,#38bdf8)}
+.cards .card .ro{color:var(--mute)}
+html[data-sk] .cards .say,html[data-sk] .cards .mark{background:#f3f4f7!important;border:1.5px solid #e3e6ed!important;color:var(--ink)!important;box-shadow:none!important}
+html[data-sk] .cards .card.known .mark{background:#17a866!important;border-color:#17a866!important;color:#fff!important}
+
+/* less blue overall */
+:root{--gb:linear-gradient(#e3e6ed,#e3e6ed);--glow:0 1px 2px rgba(16,24,40,.04),0 8px 22px -12px rgba(16,24,40,.14)}
+.hero{background-image:linear-gradient(rgba(16,24,40,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(16,24,40,.035) 1px,transparent 1px),radial-gradient(900px 420px at 88% 0%,rgba(148,163,184,.14),transparent 62%)!important;background-size:32px 32px,32px 32px,auto!important;background-color:#fff!important}
+html[data-sk] .phr div,html[data-sk] .opts button,html[data-sk] #res button,html[data-sk] .search input,html[data-sk] .mail{background:linear-gradient(#fff,#fff) padding-box,linear-gradient(#e3e6ed,#e3e6ed) border-box!important;box-shadow:var(--glow)!important}
+html[data-sk] .flow div,html[data-sk] .waste div,html[data-sk] .house .pillars>div,html[data-sk] .house .base>div,html[data-sk] .ladder div:not(:first-child){background:linear-gradient(#f6f7f9,#f6f7f9) padding-box,linear-gradient(#e3e6ed,#e3e6ed) border-box!important;box-shadow:none!important}
+html[data-sk] .say,html[data-sk] .mark,html[data-sk] .how span,html[data-sk] .hero h1 small,html[data-sk] .tabs,html[data-sk] .top .lang,html[data-sk] .btn.ghost{background:linear-gradient(#fff,#fff) padding-box,linear-gradient(#e3e6ed,#e3e6ed) border-box!important;box-shadow:none!important}
+html[data-sk] .tabs,html[data-sk] .top .lang{background:linear-gradient(#f1f3f6,#f1f3f6) padding-box,linear-gradient(#e3e6ed,#e3e6ed) border-box!important}
+.say,.hero h1 small{color:#3b4452!important}
+#sub{color:#4a5360!important}
+.stat b,.score{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:#1c2530!important}
+.score{color:#163f8f!important}
+.five div:nth-child(even){background:linear-gradient(145deg,#9aa4b2,#6b7686)!important}
+.five div,.waste span{box-shadow:none!important}
+#car .chip rect{stroke:#cfd5dd}
+#car circle[r="4"]{fill:#f5b400}
+.house .pillars>div,.house .base>div{border:1.5px solid transparent}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="top"><div class="wrap"><div class="brand"><i>語</i><span>Belajar Bahasa Bisnis</span></div>
+<div class="lang" role="group" aria-label="Pilih bahasa"><button data-lang="ja">日本語<small>Jepang</small></button><button data-lang="zh">中文<small>Mandarin</small></button><button data-lang="en">English<small>Inggris</small></button></div>
+</div></header>
+
+<section class="hero band">
+ <div class="wrap">
+  <div>
+   <h1>Belajar Bahasa Bisnis Untuk Industry Otomotif<small>Level Pemula</small></h1>
+   <p id="sub" style="color:#a8c5ff;margin:6px 0 0;font-weight:500">自動車業界のビジネス日本語</p>
+   <p>Bahasa Jepang, Mandarin, dan Inggris untuk dunia kerja di produsen mobil. Sebelas modul bertahap, dari salam di kantor, istilah Toyota Production System, rapat dengan pemasok, mesin bensin dan diesel, sampai mobil hybrid dan listrik. Setiap kata ada cara baca, arti, dan suaranya.</p>
+   <div class="meter"><i id="meter" style="width:0"></i></div>
+   <div class="stat">
+    <div><b id="sKnown">0</b><span>kata sudah hafal</span></div>
+    <div><b id="sTotal">0</b><span>total kosakata</span></div>
+    <div><b id="sMods">0/11</b><span>modul selesai</span></div>
+   </div>
+   <button class="btn" id="go">Lanjutkan belajar</button>
+   <div class="how"><span>Pelajari kata</span><span>Dengarkan</span><span>Latih flashcard</span><span>Uji dengan kuis</span></div>
+  </div>
+  <div class="carbox">
+   <svg id="car" viewBox="0 0 840 360" role="img" aria-label="Diagram mobil dengan nama bagian dalam bahasa Jepang">
+    <defs>
+     <linearGradient id="gb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef1f5"/><stop offset="1" stop-color="#9aa4b1"/></linearGradient>
+     <linearGradient id="gw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9fc4e4"/><stop offset="1" stop-color="#3d5a78"/></linearGradient>
+     <radialGradient id="gr"><stop offset="0" stop-color="#e9edf1"/><stop offset="1" stop-color="#7d868f"/></radialGradient>
+    </defs>
+    <ellipse cx="420" cy="314" rx="390" ry="12" fill="#000" opacity=".35"/>
+    <path d="M70 262 L66 214 Q66 188 96 180 L240 160 Q300 104 372 96 L520 96 Q582 100 646 156 L728 172 Q770 180 772 214 L772 262 Q760 266 740 266 L680 266 A50 50 0 0 0 580 266 L242 266 A50 50 0 0 0 142 266 L84 266 Q72 266 70 262 Z" fill="url(#gb)"/>
+    <path d="M96 182 L240 162 Q300 106 372 98 L520 98 Q582 102 646 158 L728 174" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2"/>
+    <path d="M90 200 L766 200" stroke="#fff" stroke-opacity=".25" stroke-width="2"/>
+    <path d="M70 240 L772 240 L772 262 Q760 266 740 266 L680 266 A50 50 0 0 0 580 266 L242 266 A50 50 0 0 0 142 266 L84 266 Q72 266 70 262 Z" fill="#000" opacity=".22"/>
+    <path d="M262 162 Q310 114 372 108 L448 108 L448 162 Z" fill="url(#gw)"/>
+    <path d="M462 108 L518 108 Q572 112 622 160 L462 162 Z" fill="url(#gw)"/>
+    <path d="M330 160 L330 128 Q332 118 342 118 L350 120 L348 160 Z" fill="#26303a"/>
+    <ellipse cx="560" cy="142" rx="5" ry="15" fill="none" stroke="#26303a" stroke-width="4"/>
+    <path d="M456 162 L456 252 M290 168 L290 252" stroke="#5b6470" stroke-width="2"/>
+    <rect x="468" y="184" width="26" height="6" rx="3" fill="#5b6470"/>
+    <rect x="302" y="184" width="26" height="6" rx="3" fill="#5b6470"/>
+    <path d="M612 158 L632 150 L636 166 L616 168 Z" fill="#26303a"/>
+    <path d="M742 184 Q764 186 768 204 L748 204 Q740 196 742 184 Z" fill="#fff4c2"/>
+    <path d="M68 196 L88 192 L88 214 L68 216 Z" fill="#5b6470"/><path d="M71 199 L84 197 L84 206 L71 208 Z" fill="#ff8a8a"/>
+    <rect x="664" y="182" width="76" height="44" rx="6" fill="none" stroke="#fff" stroke-opacity=".6" stroke-dasharray="5 4"/>
+    <path d="M676 214 L676 196 L692 196 L692 190 L712 190 L712 196 L728 196 L728 214 Z" fill="#fff" opacity=".25"/>
+    <rect x="252" y="244" width="318" height="12" rx="3" fill="none" stroke="#fff" stroke-opacity=".6" stroke-dasharray="5 4"/>
+    <rect x="56" y="256" width="32" height="8" rx="4" fill="#6b737c"/>
+    <g id="wheels"></g>
+    <g id="chips"></g>
+   </svg>
+   <div class="carinfo" id="carinfo" aria-live="polite"></div>
+  </div>
+ </div>
+</section>
+
+<section class="band road">
+ <div class="wrap">
+  <div class="roadhead">
+   <div><h2>Peta belajar</h2><p class="lead" style="margin:6px 0 0">Ikuti urutannya. Setiap modul punya visual, kosakata, kalimat siap pakai, flashcard, dan kuis.</p></div>
+   <div class="search"><input id="q" type="search" placeholder="Cari kata: rem, 納期, 交期, brake…" aria-label="Cari kosakata"></div>
+  </div>
+  <div id="res"></div>
+  <div class="steps" id="steps"></div>
+ </div>
+</section>
+
+<section class="band mod" id="mod">
+ <div class="wrap" id="modwrap"></div>
+</section>
+
+<footer class="band">
+ <div class="wrap">
+  <p>Progres tersimpan di browser ini saja. Progres tiap bahasa dihitung terpisah. Suara memakai pengucap dari perangkatmu; kalau tidak terdengar, pasang paket suara Jepang, Mandarin (Tiongkok), atau Inggris di pengaturan bahasa perangkat. Mandarin memakai aksara sederhana dan pinyin. Contoh nama orang dan perusahaan di kalimat hanya contoh.</p>
+  <p style="text-align:right;color:#fff;font-weight:700;margin-top:18px;max-width:none">Developed by MYRTH</p>
+ </div>
+</footer>
+<div id="toast" role="status"></div>
+
+<script>
+{
+/* word: 'jp|kana|romaji|arti|中文|pinyin'   phrase: 'jp|romaji|arti|中文|pinyin'   flow: [jp,romaji,arti,中文,pinyin] */
+const M=[
+{id:'m1',k:'礼',kz:'礼',t:'Salam & etika kerja',jp:'ビジネスマナー',zt:'商务礼仪',v:'keigo',
+d:'Ungkapan yang dipakai setiap hari di kantor dan pabrik Jepang, plus tiga tingkat bahasa sopan (keigo) yang wajib dikenali saat bicara dengan atasan atau klien.',
+dz:'Ungkapan sehari-hari di kantor dan pabrik berbahasa Mandarin, plus cara mengubah kalimat biasa menjadi sopan saat bicara dengan atasan atau klien.',
+w:['おはようございます||ohayō gozaimasu|Selamat pagi (juga saat mulai shift)|早上好|zǎoshang hǎo','お疲れ様です|おつかれさまです|otsukaresama desu|Salam antar rekan: "terima kasih atas kerja kerasnya"|辛苦了|xīnkǔ le','よろしくお願いします|よろしくおねがいします|yoroshiku onegaishimasu|Mohon kerja samanya|请多关照|qǐng duō guānzhào','失礼します|しつれいします|shitsurei shimasu|Permisi (masuk ruangan, menutup telepon)|打扰了|dǎrǎo le','申し訳ございません|もうしわけございません|mōshiwake gozaimasen|Mohon maaf (sangat sopan)|非常抱歉|fēicháng bàoqiàn','かしこまりました||kashikomarimashita|Baik, saya mengerti (kepada klien/atasan)|好的，明白了|hǎo de, míngbai le','承知しました|しょうちしました|shōchi shimashita|Baik, dimengerti / diterima|收到|shōudào','名刺|めいし|meishi|Kartu nama|名片|míngpiàn','報連相|ほうれんそう|hōrensō|Lapor, hubungi, konsultasi (budaya komunikasi kerja)|汇报、联络、商量|huìbào, liánluò, shāngliang','報告|ほうこく|hōkoku|Laporan, melapor|报告|bàogào'],
+p:['初めまして。ジャカルタ工場のサリと申します。|Hajimemashite. Jakaruta kōjō no Sari to mōshimasu.|Salam kenal. Saya Sari dari pabrik Jakarta.|您好，我是雅加达工厂的莎莉。|Nín hǎo, wǒ shì Yǎjiādá gōngchǎng de Shālì.','お先に失礼します。|Osaki ni shitsurei shimasu.|Saya pulang duluan, permisi.|我先走了。|Wǒ xiān zǒu le.','少々お待ちください。|Shōshō omachi kudasai.|Mohon tunggu sebentar.|请稍等。|Qǐng shāo děng.','もう一度お願いできますか。|Mō ichido onegai dekimasu ka.|Bisa diulang sekali lagi?|能再说一遍吗？|Néng zài shuō yí biàn ma?']},
+{id:'m2',k:'社',kz:'司',t:'Perusahaan & jabatan',jp:'会社と役職',zt:'公司与职位',v:'org',
+d:'Siapa memegang apa. Jabatan dipakai sebagai panggilan (田中部長 = Pak/Bu Tanaka, GM), jadi hafalkan urutannya.',
+dz:'Siapa memegang apa. Orang dipanggil dengan marga + jabatan (王经理 = Manajer Wang), jadi hafalkan urutannya.',
+w:['社長|しゃちょう|shachō|Presiden direktur|总经理|zǒngjīnglǐ','部長|ぶちょう|buchō|Kepala departemen (General Manager)|部长|bùzhǎng','課長|かちょう|kachō|Kepala seksi (Manajer)|科长|kēzhǎng','係長|かかりちょう|kakarichō|Supervisor|主管|zhǔguǎn','班長|はんちょう|hanchō|Kepala regu di lini (team leader)|班长|bānzhǎng','担当者|たんとうしゃ|tantōsha|Penanggung jawab (PIC)|负责人|fùzérén','本社|ほんしゃ|honsha|Kantor pusat|总部|zǒngbù','工場|こうじょう|kōjō|Pabrik|工厂|gōngchǎng','自動車メーカー|じどうしゃメーカー|jidōsha mēkā|Produsen mobil (OEM)|汽车制造商|qìchē zhìzàoshāng','仕入先|しいれさき|shiiresaki|Pemasok (supplier)|供应商|gōngyìngshāng','取引先|とりひきさき|torihikisaki|Klien, mitra bisnis|客户|kèhù','弊社|へいしゃ|heisha|Perusahaan kami (merendah)|我们公司|wǒmen gōngsī','御社|おんしゃ|onsha|Perusahaan Anda (sopan)|贵公司|guì gōngsī'],
+p:['担当者はどなたですか。|Tantōsha wa donata desu ka.|Siapa PIC-nya?|负责人是哪位？|Fùzérén shì nǎ wèi?','部長は本社にいらっしゃいます。|Buchō wa honsha ni irasshaimasu.|Bapak/Ibu GM sedang di kantor pusat.|部长在总部。|Bùzhǎng zài zǒngbù.','弊社は自動車メーカーの一次仕入先です。|Heisha wa jidōsha mēkā no ichiji shiiresaki desu.|Perusahaan kami adalah pemasok Tier 1 produsen mobil.|我们公司是汽车制造商的一级供应商。|Wǒmen gōngsī shì qìchē zhìzàoshāng de yī jí gōngyìngshāng.']},
+{id:'m3',k:'車',kz:'车',t:'Bagian mobil',jp:'車の部品',zt:'汽车零部件',v:'car',
+d:'Nama bagian mobil yang sering muncul di gambar teknik, laporan klaim, dan obrolan di lini. Ketuk label di diagram mobil paling atas untuk melihat dan mendengar.',
+w:['車体|しゃたい|shatai|Bodi mobil|车身|chēshēn','エンジン||enjin|Mesin|发动机|fādòngjī','タイヤ||taiya|Ban|轮胎|lúntāi','ブレーキ||burēki|Rem|刹车|shāchē','ハンドル||handoru|Setir|方向盘|fāngxiàngpán','ヘッドライト||heddoraito|Lampu depan|前大灯|qián dàdēng','ドア||doa|Pintu|车门|chēmén','フロントガラス||furonto garasu|Kaca depan|前挡风玻璃|qián dǎngfēng bōli','バッテリー||batterī|Aki / baterai (EV)|电池|diànchí','マフラー||mafurā|Knalpot|排气管|páiqìguǎn','座席|ざせき|zaseki|Kursi|座椅|zuòyǐ','部品|ぶひん|buhin|Komponen, suku cadang|零部件|língbùjiàn','品番|ひんばん|hinban|Nomor part|零件号|língjiàn hào','不具合|ふぐあい|fuguai|Kerusakan, malfungsi|故障|gùzhàng'],
+p:['ブレーキの部品に不具合があります。|Burēki no buhin ni fuguai ga arimasu.|Ada masalah pada komponen rem.|刹车零部件有故障。|Shāchē língbùjiàn yǒu gùzhàng.','この部品の品番を教えてください。|Kono buhin no hinban o oshiete kudasai.|Tolong beri tahu nomor part komponen ini.|请告诉我这个零件的零件号。|Qǐng gàosu wǒ zhège língjiàn de língjiàn hào.']},
+{id:'m4',k:'工',kz:'工',t:'Proses produksi',jp:'生産工程',zt:'生产工序',v:'flow',fh:'Alur produksi mobil',
+f:[['プレス','puresu','Press panel','冲压','chōngyā'],['溶接','yōsetsu','Pengelasan','焊接','hànjiē'],['塗装','tosō','Pengecatan','涂装','túzhuāng'],['組立','kumitate','Perakitan','总装','zǒngzhuāng'],['検査','kensa','Inspeksi','检验','jiǎnyàn'],['出荷','shukka','Pengiriman','发货','fāhuò']],
+d:'Perjalanan mobil di pabrik, dari lembaran baja sampai keluar gerbang, dan istilah yang dipakai untuk mengatur lini.',
+w:['生産ライン|せいさんライン|seisan rain|Lini produksi|生产线|shēngchǎnxiàn','プレス||puresu|Press (mencetak panel bodi)|冲压|chōngyā','溶接|ようせつ|yōsetsu|Pengelasan|焊接|hànjiē','塗装|とそう|tosō|Pengecatan|涂装|túzhuāng','組立|くみたて|kumitate|Perakitan|总装|zǒngzhuāng','検査|けんさ|kensa|Inspeksi|检验|jiǎnyàn','出荷|しゅっか|shukka|Pengiriman keluar pabrik|发货|fāhuò','量産|りょうさん|ryōsan|Produksi massal|量产|liàngchǎn','生産計画|せいさんけいかく|seisan keikaku|Rencana produksi|生产计划|shēngchǎn jìhuà','稼働率|かどうりつ|kadōritsu|Tingkat operasi mesin|开动率|kāidònglǜ','段取り替え|だんどりがえ|dandorigae|Ganti setup (changeover)|换型|huànxíng','タクトタイム||takuto taimu|Takt time|节拍时间|jiépāi shíjiān','台|だい|dai|Satuan hitung kendaraan/mesin|台|tái'],
+p:['今日の生産計画は何台ですか。|Kyō no seisan keikaku wa nan-dai desu ka.|Rencana produksi hari ini berapa unit?|今天的生产计划是多少台？|Jīntiān de shēngchǎn jìhuà shì duōshao tái?','ラインが止まりました。|Rain ga tomarimashita.|Lini berhenti.|生产线停了。|Shēngchǎnxiàn tíng le.','段取り替えに十五分かかります。|Dandorigae ni jūgo-fun kakarimasu.|Ganti setup butuh 15 menit.|换型需要十五分钟。|Huànxíng xūyào shíwǔ fēnzhōng.']},
+{id:'m5',k:'安',kz:'安',t:'5S & keselamatan',jp:'5Sと安全',zt:'5S与安全',v:'five',
+d:'Fondasi budaya pabrik Jepang. 5S dan keselamatan dibahas di setiap apel pagi (朝礼, chōrei).',
+dz:'Fondasi budaya pabrik, juga di pabrik Tiongkok. 5S dan keselamatan dibahas di setiap rapat pagi (早会, zǎohuì).',
+w:['整理|せいり|seiri|Ringkas: singkirkan yang tidak perlu|整理|zhěnglǐ','整頓|せいとん|seiton|Rapi: tiap barang punya tempat|整顿|zhěngdùn','清掃|せいそう|seisō|Resik: bersihkan|清扫|qīngsǎo','清潔|せいけつ|seiketsu|Rawat: pertahankan kondisi bersih|清洁|qīngjié','躾|しつけ|shitsuke|Rajin: jadikan kebiasaan|素养|sùyǎng','安全第一|あんぜんだいいち|anzen daiichi|Utamakan keselamatan|安全第一|ānquán dì yī','ヒヤリハット||hiyari hatto|Kejadian nyaris celaka (near miss)|险兆事件|xiǎnzhào shìjiàn','保護具|ほごぐ|hogogu|Alat pelindung diri (APD)|劳保用品|láobǎo yòngpǐn','指差し確認|ゆびさしかくにん|yubisashi kakunin|Cek sambil menunjuk dan menyebut|手指口述|shǒuzhǐ kǒushù','危険|きけん|kiken|Bahaya|危险|wēixiǎn','立入禁止|たちいりきんし|tachiiri kinshi|Dilarang masuk|禁止入内|jìnzhǐ rùnèi','朝礼|ちょうれい|chōrei|Apel / briefing pagi|早会|zǎohuì'],
+p:['足元に注意してください。|Ashimoto ni chūi shite kudasai.|Hati-hati dengan langkah Anda.|注意脚下。|Zhùyì jiǎoxià.','ヒヤリハットを報告してください。|Hiyari hatto o hōkoku shite kudasai.|Tolong laporkan kejadian nyaris celaka.|请报告险兆事件。|Qǐng bàogào xiǎnzhào shìjiàn.','保護具を着用してください。|Hogogu o chakuyō shite kudasai.|Silakan pakai APD.|请佩戴劳保用品。|Qǐng pèidài láobǎo yòngpǐn.']},
+{id:'m6',k:'質',kz:'质',t:'Kualitas & kaizen',jp:'品質と改善',zt:'质量与改善',v:'flow',fh:'Siklus PDCA',loop:true,
+f:[['計画','keikaku','Plan','计划','jìhuà'],['実行','jikkō','Do','执行','zhíxíng'],['評価','hyōka','Check','检查','jiǎnchá'],['改善','kaizen','Act','处理','chǔlǐ']],
+d:'Bahasa inti sistem produksi ala Jepang, yang juga dipakai di pabrik Tiongkok: cara melaporkan cacat, mencari akar masalah, dan memperbaikinya terus-menerus.',
+w:['品質|ひんしつ|hinshitsu|Kualitas|质量|zhìliàng','不良|ふりょう|furyō|Cacat, produk NG|不良品|bùliángpǐn','原因|げんいん|gen\'in|Penyebab|原因|yuányīn','対策|たいさく|taisaku|Tindakan penanggulangan|对策|duìcè','再発防止|さいはつぼうし|saihatsu bōshi|Pencegahan agar tidak terulang|防止再发|fángzhǐ zàifā','改善|かいぜん|kaizen|Perbaikan berkelanjutan|改善|gǎishàn','見える化|みえるか|mieruka|Membuat masalah terlihat (visualisasi)|可视化|kěshìhuà','現地現物|げんちげんぶつ|genchi genbutsu|Lihat langsung di tempat, barang aslinya|现场现物|xiànchǎng xiànwù','なぜなぜ分析|なぜなぜぶんせき|naze naze bunseki|Analisis 5 Why|五个为什么分析|wǔ ge wèishénme fēnxī','ポカヨケ||pokayoke|Alat pencegah salah kerja|防错|fángcuò','かんばん||kanban|Kartu instruksi produksi/ambil barang|看板|kànbǎn','ジャスト・イン・タイム||jasuto in taimu|Just in Time: buat yang perlu, saat perlu|准时化生产|zhǔnshíhuà shēngchǎn','自働化|じどうか|jidōka|Mesin berhenti sendiri saat ada abnormal|自働化|zìdònghuà'],
+p:['不良が発生しました。|Furyō ga hassei shimashita.|Terjadi produk cacat.|发生了不良品。|Fāshēng le bùliángpǐn.','原因を調査中です。|Gen\'in o chōsa-chū desu.|Penyebabnya sedang kami selidiki.|正在调查原因。|Zhèngzài diàochá yuányīn.','再発防止策を提出します。|Saihatsu bōshi-saku o teishutsu shimasu.|Kami akan menyerahkan langkah pencegahan agar tidak terulang.|我们会提交防止再发对策。|Wǒmen huì tíjiāo fángzhǐ zàifā duìcè.']},
+{id:'m11',k:'流',kz:'流',t:'Toyota Production System (TPS)',jp:'トヨタ生産方式',zt:'丰田生产方式',v:'tps',
+d:'Istilah TPS yang benar-benar dipakai di lantai produksi: pemborosan, andon, kerja standar, sistem tarik, sampai yokoten. Lanjutan dari modul Kualitas & kaizen (kanban, JIT, jidoka, pokayoke ada di sana).',
+w:['ムダ||muda|Pemborosan (kerja yang tidak menambah nilai)|浪费|làngfèi','ムラ||mura|Ketidakrataan beban/produksi|不均衡|bù jūnhéng','ムリ||muri|Beban berlebih pada orang/mesin|过载|guòzài','七つのムダ|ななつのムダ|nanatsu no muda|7 jenis pemborosan|七大浪费|qī dà làngfèi','平準化|へいじゅんか|heijunka|Perataan produksi (jenis & jumlah)|均衡化生产|jūnhénghuà shēngchǎn','アンドン||andon|Lampu/papan penanda abnormal di lini|安灯|āndēng','標準作業|ひょうじゅんさぎょう|hyōjun sagyō|Kerja standar|标准作业|biāozhǔn zuòyè','後工程引取り|あとこうていひきとり|ato kōtei hikitori|Proses berikut yang mengambil (sistem tarik)|后工序领取|hòu gōngxù lǐngqǔ','一個流し|いっこながし|ikko nagashi|Aliran satu per satu (one-piece flow)|单件流|dānjiàn liú','多能工|たのうこう|tanōkō|Pekerja multi-skill|多能工|duōnénggōng','定位置停止|ていいちていし|teiichi teishi|Lini berhenti di posisi tetap saat abnormal|定位停止|dìngwèi tíngzhǐ','異常|いじょう|ijō|Abnormal, kelainan|异常|yìcháng','止める・呼ぶ・待つ|とめる・よぶ・まつ|tomeru, yobu, matsu|Hentikan, panggil, tunggu (aturan saat abnormal)|停止、呼叫、等待|tíngzhǐ, hūjiào, děngdài','真因|しんいん|shin\'in|Akar masalah yang sebenarnya|真因|zhēnyīn','横展|よこてん|yokoten|Menerapkan perbaikan ke lini/pabrik lain|横向展开|héngxiàng zhǎnkāi','リードタイム||rīdo taimu|Lead time (dari pesanan sampai kirim)|生产周期|shēngchǎn zhōuqī','人間性尊重|にんげんせいそんちょう|ningensei sonchō|Menghormati manusia (pilar TPS)|尊重人性|zūnzhòng rénxìng'],
+p:['異常があったら、ラインを止めてください。|Ijō ga attara, rain o tomete kudasai.|Kalau ada abnormal, hentikan lini.|发现异常请停线。|Fāxiàn yìcháng qǐng tíng xiàn.','アンドンを引いて班長を呼んでください。|Andon o hiite hanchō o yonde kudasai.|Tarik andon dan panggil team leader.|请拉安灯呼叫班长。|Qǐng lā āndēng hūjiào bānzhǎng.','後工程はお客様です。|Ato kōtei wa okyakusama desu.|Proses berikutnya adalah pelanggan kita.|下道工序是客户。|Xià dào gōngxù shì kèhù.','この改善を他のラインにも横展してください。|Kono kaizen o hoka no rain ni mo yokoten shite kudasai.|Tolong terapkan perbaikan ini ke lini lain juga.|请把这个改善横向展开到其他生产线。|Qǐng bǎ zhège gǎishàn héngxiàng zhǎnkāi dào qítā shēngchǎnxiàn.','七つのムダを見つけましょう。|Nanatsu no muda o mitsukemashō.|Mari kita temukan 7 pemborosan.|我们来找出七大浪费。|Wǒmen lái zhǎochū qī dà làngfèi.']},
+{id:'m7',k:'会',kz:'会',t:'Rapat & email',jp:'会議とメール',zt:'会议与邮件',v:'mail',
+d:'Email bisnis Jepang punya pola tetap. Hafalkan bagiannya, dan kamu bisa menulis email ke Jepang dengan percaya diri.',
+dz:'Email bisnis berbahasa Mandarin lebih ringkas daripada bahasa Jepang, tapi tetap punya pola. Hafalkan bagiannya.',
+w:['会議|かいぎ|kaigi|Rapat|会议|huìyì','打ち合わせ|うちあわせ|uchiawase|Pertemuan koordinasi|沟通会|gōutōng huì','議事録|ぎじろく|gijiroku|Notulen|会议纪要|huìyì jìyào','資料|しりょう|shiryō|Dokumen, materi|资料|zīliào','締め切り|しめきり|shimekiri|Tenggat waktu|截止日期|jiézhǐ rìqī','確認|かくにん|kakunin|Konfirmasi, pengecekan|确认|quèrèn','承認|しょうにん|shōnin|Persetujuan|批准|pīzhǔn','共有|きょうゆう|kyōyū|Berbagi informasi|共享|gòngxiǎng','添付|てんぷ|tenpu|Lampiran|附件|fùjiàn','日程|にってい|nittei|Jadwal|日程|rìchéng'],
+p:['いつもお世話になっております。|Itsumo osewa ni natte orimasu.|Terima kasih atas kerja samanya selama ini (pembuka email).|一直以来承蒙关照。|Yìzhí yǐlái chéngméng guānzhào.','資料を添付いたします。|Shiryō o tenpu itashimasu.|Saya lampirkan dokumennya.|附件是相关资料。|Fùjiàn shì xiāngguān zīliào.','ご確認のほど、よろしくお願いいたします。|Gokakunin no hodo, yoroshiku onegai itashimasu.|Mohon untuk dicek.|请查收确认，谢谢。|Qǐng cháshōu quèrèn, xièxie.','本日の打ち合わせの議事録を共有します。|Honjitsu no uchiawase no gijiroku o kyōyū shimasu.|Saya bagikan notulen pertemuan hari ini.|现将今天沟通会的会议纪要共享给大家。|Xiàn jiāng jīntiān gōutōng huì de huìyì jìyào gòngxiǎng gěi dàjiā.']},
+{id:'m8',k:'購',kz:'购',t:'Pengadaan & logistik',jp:'調達と物流',zt:'采购与物流',v:'flow',fh:'Alur pengadaan',
+f:[['見積依頼','mitsumori irai','Minta penawaran','询价','xúnjià'],['見積もり','mitsumori','Penawaran','报价','bàojià'],['発注','hacchū','Pesanan (PO)','下单','xiàdān'],['納品','nōhin','Barang dikirim','交货','jiāohuò'],['検収','kenshū','Diterima & dicek','验收','yànshōu'],['支払い','shiharai','Pembayaran','付款','fùkuǎn']],
+d:'Bahasa transaksi antara produsen mobil dan pemasok: harga, pesanan, tanggal kirim, dan stok.',
+w:['見積もり|みつもり|mitsumori|Penawaran harga|报价|bàojià','発注|はっちゅう|hacchū|Pemesanan (PO)|下单|xiàdān','納期|のうき|nōki|Tanggal kirim|交期|jiāoqī','納品|のうひん|nōhin|Penyerahan barang|交货|jiāohuò','検収|けんしゅう|kenshū|Penerimaan dan pemeriksaan barang|验收|yànshōu','支払い|しはらい|shiharai|Pembayaran|付款|fùkuǎn','在庫|ざいこ|zaiko|Stok|库存|kùcún','欠品|けっぴん|keppin|Barang kurang / stok habis|缺货|quēhuò','単価|たんか|tanka|Harga satuan|单价|dānjià','原価低減|げんかていげん|genka teigen|Penurunan biaya|降低成本|jiàngdī chéngběn','物流|ぶつりゅう|butsuryū|Logistik|物流|wùliú','契約|けいやく|keiyaku|Kontrak|合同|hétong'],
+p:['お見積もりをお願いできますでしょうか。|Omitsumori o onegai dekimasu deshō ka.|Bolehkah kami minta penawaran harga?|能请您报个价吗？|Néng qǐng nín bào ge jià ma?','納期を一週間前倒しできますか。|Nōki o isshūkan maedaoshi dekimasu ka.|Bisakah tanggal kirim dimajukan seminggu?|交期能提前一周吗？|Jiāoqī néng tíqián yì zhōu ma?','在庫が足りません。|Zaiko ga tarimasen.|Stoknya tidak cukup.|库存不够。|Kùcún bú gòu.']},
+{id:'m10',k:'燃',kz:'燃',t:'Mesin ICE & powertrain',jp:'エンジンとパワートレイン',zt:'发动机与动力总成',v:'flow',fh:'Siklus mesin 4 langkah',loop:true,
+f:[['吸気','kyūki','Hisap','进气','jìnqì'],['圧縮','asshuku','Kompresi','压缩','yāsuō'],['燃焼','nenshō','Pembakaran (usaha)','做功','zuògōng'],['排気','haiki','Buang','排气','páiqì']],
+d:'Mobil bermesin pembakaran dalam (ICE) masih menjadi mayoritas produksi. Modul ini membahas mesin bensin dan diesel, transmisi, emisi, dan powertrain.',
+w:['内燃機関|ないねんきかん|nainen kikan|Mesin pembakaran dalam (ICE)|内燃机|nèiránjī','ガソリンエンジン||gasorin enjin|Mesin bensin|汽油发动机|qìyóu fādòngjī','ディーゼルエンジン||dīzeru enjin|Mesin diesel|柴油发动机|cháiyóu fādòngjī','排気量|はいきりょう|haikiryō|Kapasitas mesin (cc)|排量|páiliàng','気筒|きとう|kitō|Silinder|气缸|qìgāng','ピストン||pisuton|Piston|活塞|huósāi','クランクシャフト||kurankushafuto|Poros engkol|曲轴|qūzhóu','燃料噴射|ねんりょうふんしゃ|nenryō funsha|Injeksi bahan bakar|燃油喷射|rányóu pēnshè','点火プラグ|てんかプラグ|tenka puragu|Busi|火花塞|huǒhuāsāi','ターボ||tābo|Turbo|涡轮增压|wōlún zēngyā','変速機|へんそくき|hensokuki|Transmisi|变速器|biànsùqì','エンジンオイル||enjin oiru|Oli mesin|机油|jīyóu','排出ガス|はいしゅつガス|haishutsu gasu|Gas buang, emisi|排放|páifàng','排ガス規制|はいガスきせい|haigasu kisei|Standar emisi (misalnya Euro 4)|排放标准|páifàng biāozhǔn','パワートレイン||pawātorein|Powertrain (mesin + transmisi + penggerak)|动力总成|dònglì zǒngchéng'],
+p:['この車は排気量1500ccのガソリンエンジンです。|Kono kuruma wa haikiryō sen-gohyaku shīshī no gasorin enjin desu.|Mobil ini bermesin bensin 1.500 cc.|这款车是排量1.5升的汽油发动机。|Zhè kuǎn chē shì páiliàng yī diǎn wǔ shēng de qìyóu fādòngjī.','新しい排ガス規制に対応する必要があります。|Atarashii haigasu kisei ni taiō suru hitsuyō ga arimasu.|Kita harus memenuhi standar emisi yang baru.|需要满足新的排放标准。|Xūyào mǎnzú xīn de páifàng biāozhǔn.','エンジンから異音がします。|Enjin kara ion ga shimasu.|Ada suara aneh dari mesin.|发动机有异响。|Fādòngjī yǒu yìxiǎng.','エンジン車と電気自動車の両方を生産しています。|Enjin-sha to denki jidōsha no ryōhō o seisan shite imasu.|Kami memproduksi mobil bermesin (ICE) dan mobil listrik.|我们同时生产燃油车和电动汽车。|Wǒmen tóngshí shēngchǎn rányóuchē hé diàndòng qìchē.']},
+{id:'m9',k:'開',kz:'开',t:'Pengembangan, hybrid & EV',jp:'開発と新技術',zt:'研发与新技术',v:'flow',fh:'Alur pengembangan mobil',
+f:[['企画','kikaku','Perencanaan','企划','qǐhuà'],['設計','sekkei','Desain','设计','shèjì'],['試作','shisaku','Prototipe','试制','shìzhì'],['評価','hyōka','Pengujian','评价','píngjià'],['量産準備','ryōsan junbi','Persiapan massal','量产准备','liàngchǎn zhǔnbèi'],['量産','ryōsan','Produksi massal','量产','liàngchǎn']],
+d:'Kosakata tim R&D dan engineering: dari gambar teknik, mobil hybrid, sampai mobil listrik dan mengemudi otomatis.',
+w:['開発|かいはつ|kaihatsu|Pengembangan|开发|kāifā','設計|せっけい|sekkei|Desain teknik|设计|shèjì','図面|ずめん|zumen|Gambar teknik|图纸|túzhǐ','仕様書|しようしょ|shiyōsho|Dokumen spesifikasi|规格书|guīgé shū','試作|しさく|shisaku|Pembuatan prototipe|试制|shìzhì','評価|ひょうか|hyōka|Evaluasi, pengujian|评价|píngjià','公差|こうさ|kōsa|Toleransi|公差|gōngchā','電気自動車|でんきじどうしゃ|denki jidōsha|Mobil listrik (EV)|电动汽车|diàndòng qìchē','ハイブリッド車|ハイブリッドしゃ|haiburiddo sha|Mobil hybrid|混合动力汽车|hùnhé dònglì qìchē','自動運転|じどううんてん|jidō unten|Mengemudi otomatis|自动驾驶|zìdòng jiàshǐ','燃費|ねんぴ|nenpi|Efisiensi bahan bakar|油耗|yóuhào','充電|じゅうでん|jūden|Pengisian daya|充电|chōngdiàn'],
+p:['図面の最新版を送っていただけますか。|Zumen no saishinban o okutte itadakemasu ka.|Bisakah Anda mengirimkan gambar teknik versi terbaru?|能把图纸的最新版发给我吗？|Néng bǎ túzhǐ de zuìxīn bǎn fā gěi wǒ ma?','試作品の評価結果を報告します。|Shisakuhin no hyōka kekka o hōkoku shimasu.|Saya laporkan hasil evaluasi prototipe.|我来汇报样件的评价结果。|Wǒ lái huìbào yàngjiàn de píngjià jiéguǒ.','公差を満たしていません。|Kōsa o mitashite imasen.|Tidak memenuhi toleransi.|不满足公差要求。|Bù mǎnzú gōngchā yāoqiú.']}
+];
+
+const EN={m1:{i:'Hi',t:'Business manners',de:'Ungkapan bisnis sehari-hari dalam bahasa Inggris, plus cara membuat kalimat lebih sopan saat bicara dengan atasan atau klien.',w:['Good morning','Thanks for your hard work','I look forward to working with you','Excuse me','I sincerely apologize','Certainly','Understood','Business card','Report, contact, consult','Report'],p:["Nice to meet you. I'm Sari from the Jakarta plant.","I'm heading out now. See you tomorrow.",'One moment, please.','Could you say that again, please?']},
+m2:{i:'Org',t:'Company & roles',de:'Siapa memegang apa. Dalam bahasa Inggris orang dipanggil dengan nama (Mr. Tanaka, Ms. Wang); jabatan dipakai di kartu nama, email, dan rapat.',w:['President','General Manager','Section Manager','Supervisor','Team Leader','Person in charge (PIC)','Headquarters','Plant','Automaker (OEM)','Supplier','Client','Our company','Your company'],p:['Who is the person in charge?','The general manager is at headquarters.','We are a Tier 1 supplier to automakers.']},
+m3:{i:'Car',t:'Car parts',w:['Body','Engine','Tire','Brake','Steering wheel','Headlight','Door','Windshield','Battery','Muffler','Seat','Part / component','Part number','Defect / malfunction'],p:['There is a defect in the brake parts.','Could you tell me the part number for this component?']},
+m4:{i:'Mfg',t:'Production process',w:['Production line','Stamping','Welding','Painting','Assembly','Inspection','Shipping','Mass production','Production plan','Operating rate','Changeover','Takt time','Unit'],p:["How many units are in today's production plan?",'The line has stopped.','The changeover takes fifteen minutes.'],f:['Stamping','Welding','Painting','Assembly','Inspection','Shipping']},
+m5:{i:'5S',t:'5S & safety',de:'Fondasi budaya pabrik. Istilah 5S dan keselamatan dalam bahasa Inggris dipakai di audit dan pabrik global.',w:['Sort','Set in order','Shine','Standardize','Sustain','Safety first','Near miss','PPE (protective equipment)','Point and call','Danger','No entry','Morning meeting'],p:['Please watch your step.','Please report any near misses.','Please wear your PPE.']},
+m6:{i:'QC',t:'Quality & kaizen',w:['Quality','Defect','Root cause','Countermeasure','Recurrence prevention','Kaizen (continuous improvement)','Visual management','Go and see (gemba)','5 Whys analysis','Error-proofing (poka-yoke)','Kanban','Just in Time','Jidoka (autonomation)'],p:['A defect has occurred.','We are investigating the root cause.','We will submit our recurrence prevention measures.'],f:['Plan','Do','Check','Act']},
+m11:{i:'TPS',t:'Toyota Production System',w:['Muda (waste)','Mura (unevenness)','Muri (overburden)','Seven wastes','Heijunka (production leveling)','Andon','Standardized work','Pull system (later process withdraws)','One-piece flow','Multi-skilled worker','Fixed-position stop','Abnormality','Stop, call, wait','True root cause','Yokoten (horizontal deployment)','Lead time','Respect for people'],p:['If there is an abnormality, stop the line.','Pull the andon and call the team leader.','The next process is your customer.','Please roll out this kaizen to the other lines as well.',"Let's find the seven wastes."]},
+m7:{i:'Mtg',t:'Meetings & email',de:'Email bisnis berbahasa Inggris singkat dan langsung, tapi tetap punya pola. Hafalkan bagiannya.',w:['Meeting','Coordination meeting','Minutes','Materials','Deadline','Confirmation','Approval','Share','Attachment','Schedule'],p:['Thank you for your continued support.','Please find the documents attached.','Please review and confirm.',"I'm sharing the minutes from today's meeting."]},
+m8:{i:'PO',t:'Procurement & logistics',w:['Quotation','Purchase order (PO)','Delivery date','Delivery','Acceptance inspection','Payment','Inventory','Shortage','Unit price','Cost reduction','Logistics','Contract'],p:['Could you send us a quotation?','Could you move the delivery date up by one week?',"We don't have enough inventory."],f:['RFQ','Quotation','PO','Delivery','Acceptance','Payment']},
+m10:{i:'ICE',t:'Engine & powertrain',w:['Internal combustion engine (ICE)','Gasoline engine','Diesel engine','Engine displacement','Cylinder','Piston','Crankshaft','Fuel injection','Spark plug','Turbocharger','Transmission','Engine oil','Exhaust emissions','Emission regulations','Powertrain'],p:['This car has a 1,500 cc gasoline engine.','We need to comply with the new emission regulations.','There is an abnormal noise from the engine.','We produce both ICE vehicles and EVs.'],f:['Intake','Compression','Power','Exhaust']},
+m9:{i:'R&D',t:'Development, hybrid & EV',w:['Development','Design','Drawing','Specification','Prototype','Evaluation','Tolerance','Electric vehicle (EV)','Hybrid vehicle','Autonomous driving','Fuel economy','Charging'],p:['Could you send me the latest version of the drawing?',"I'll report the prototype evaluation results.",'It does not meet the tolerance.'],f:['Planning','Design','Prototype','Evaluation','Pre-production','Mass production']}};
+M.forEach(m=>{const e=EN[m.id];m.ki=e.i;m.et=e.t;m.de=e.de;m.w=m.w.map((s,i)=>s+'|'+e.w[i]);m.p=m.p.map((s,i)=>s+'|'+e.p[i]);if(m.f)m.f.forEach((s,i)=>s.push(e.f[i]))});
+M.forEach(m=>{m.W=m.w.map(s=>{const[k,kana,r,a,zk,zp,en]=s.split('|');return{k,kana,r,a,zk,zp,en}});m.P=m.p.map(s=>{const[j,r,a,zj,zr,ej]=s.split('|');return{j,r,a,zj,zr,ej}})});
+const ALL=M.flatMap(m=>m.W.map(w=>({...w,m})));
+
+const KEY='jpoto-v1';
+let S={known:{},best:{},m:'m1',tab:'learn',lang:'ja'};
+try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg>';
+const zh=()=>S.lang==='zh';
+const en=()=>S.lang==='en';
+const D=w=>zh()?{k:w.zk,kana:'',r:w.zp}:en()?{k:w.en,kana:'',r:''}:{k:w.k,kana:w.kana,r:w.r};
+const sayOf=w=>zh()?w.zk:en()?w.en:(w.kana||w.k);
+const IC=m=>zh()?m.kz:en()?m.ki:m.k;
+const TT=m=>zh()?m.zt:en()?m.et:m.jp;
+const LN=()=>zh()?'Mandarin':en()?'Inggris':'Jepang';
+const pick3=(j,z,e)=>zh()?z:en()?e:j;
+const kk=w=>S.lang+':'+w.k;
+const RO=()=>zh()?'pinyin':'romaji';
+let tt;
+const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2600)};
+const speak=t=>{try{if(!('speechSynthesis' in window))return toast('Perangkat ini belum mendukung suara.');speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t),re=zh()?/^(zh|cmn)/i:en()?/^en/i:/^ja/i;u.lang=zh()?'zh-CN':en()?'en-US':'ja-JP';u.rate=.85;const v=speechSynthesis.getVoices().find(v=>re.test(v.lang));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){toast('Suara tidak bisa diputar di sini.')}};
+const mod=()=>M.find(m=>m.id===S.m)||M[0];
+const pct=m=>Math.round(m.W.filter(w=>S.known[kk(w)]).length/m.W.length*100);
+const best=m=>S.best[S.lang+':'+m.id];
+
+/* car */
+const CAR=[['座席',338,140,330,36],['ハンドル',560,140,450,36],['フロントガラス',604,138,630,36],['車体',150,196,180,36],['ヘッドライト',758,196,770,112],['マフラー',66,262,70,335],['ブレーキ',212,248,200,335],['バッテリー',410,252,410,335],['ドア',540,222,500,335],['タイヤ',636,302,600,335],['エンジン',700,204,750,335]];
+const wheel=(x,y)=>`<g transform="translate(${x} ${y})"><circle r="44" fill="#14171b"/><circle r="40" fill="none" stroke="#2c3238" stroke-width="3"/><circle r="27" fill="url(#gr)"/>${[0,72,144,216,288].map(a=>`<rect x="-3" y="-25" width="6" height="18" rx="3" fill="#59616a" transform="rotate(${a})"/>`).join('')}<path d="M14 -20 A24 24 0 0 1 24 -6" stroke="#ffc83d" stroke-width="7" fill="none" stroke-linecap="round"/><circle r="7" fill="#3a4148"/></g>`;
+$('wheels').innerHTML=wheel(192,266)+wheel(630,266);
+let carSel='エンジン';
+const W=k=>ALL.find(x=>x.k===k);
+const drawCar=()=>{
+ $('chips').innerHTML=CAR.map(([k,px,py,lx,ly])=>{const lab=D(W(k)).k;const w=[...lab].length*(en()?9:16)+22;const on=k===carSel?' on':'';return`<line x1="${px}" y1="${py}" x2="${lx}" y2="${ly}" stroke="#fff" stroke-opacity=".55" stroke-width="1.5"/><circle cx="${px}" cy="${py}" r="4" fill="#ffc83d"/><g class="chip${on}" data-k="${k}" tabindex="0" role="button" aria-label="${esc(lab)}"><rect x="${lx-w/2}" y="${ly-15}" width="${w}" height="30" rx="15"/><text x="${lx}" y="${ly+5}" text-anchor="middle">${esc(lab)}</text></g>`}).join('');
+ const w=W(carSel),d=D(w);
+ $('carinfo').innerHTML=`<span class="k">${esc(d.k)}</span><span><span class="r">${esc(d.r)}</span><br><span class="m">${esc(w.a)}</span></span><button class="say" style="background:#26323f;color:#fff" data-say="${esc(sayOf(w))}">${SPK}Dengar</button>`;
+};
+const pickCar=k=>{carSel=k;drawCar();speak(sayOf(W(k)))};
+$('chips').addEventListener('click',e=>{const g=e.target.closest('.chip');if(g)pickCar(g.dataset.k)});
+$('chips').addEventListener('keydown',e=>{const g=e.target.closest('.chip');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pickCar(g.dataset.k)}});
+
+/* stats + roadmap */
+const drawStats=()=>{const k=ALL.filter(w=>S.known[kk(w)]).length;$('sKnown').textContent=k;$('sTotal').textContent=ALL.length;$('sMods').textContent=M.filter(m=>pct(m)===100).length+'/'+M.length;$('meter').style.width=(k/ALL.length*100)+'%'};
+const drawSteps=()=>{$('steps').innerHTML=M.map((m,i)=>{const p=pct(m),b=best(m);return`<button class="step${m.id===S.m?' on':''}${p===100?' done':''}" data-m="${m.id}"><span class="ic"${en()?' style="font-size:17px"':''}>${IC(m)}</span><span><small>Modul ${i+1} · ${TT(m)}</small><b>${m.t}</b><small>${p}% hafal${b!=null?' · kuis '+b+'/6':''}</small><span class="bar"><i style="width:${p}%"></i></span></span></button>`}).join('')};
+$('steps').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b)open(b.dataset.m,true)});
+$('res').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b){$('q').value='';$('res').innerHTML='';open(b.dataset.m,true)}});
+const doSearch=()=>{const q=$('q').value.trim().toLowerCase();if(!q){$('res').innerHTML='';return}
+ const r=ALL.filter(w=>[w.k,w.kana,w.r,w.a,w.zk,w.zp,w.en].join(' ').toLowerCase().includes(q)).slice(0,8);
+ $('res').innerHTML=r.length?r.map(w=>`<button data-m="${w.m.id}"><b>${esc(w.k)}</b><span>${esc(w.r)}</span><b>${esc(w.zk)}</b><span>${esc(w.zp)}</span><b>${esc(w.en)}</b><span>${esc(w.a)}</span><small>${esc(w.m.t)}</small></button>`).join(''):'<p class="lead" style="margin:0">Belum ada kata yang cocok.</p>'};
+$('q').addEventListener('input',doSearch);
+
+/* visuals */
+const V={
+ keigo:()=>en()?`<h3>Dari biasa ke sopan</h3><p class="note">Bahasa Inggris bisnis tidak punya tingkatan seperti keigo, tapi pilihan kata membuat kalimat jauh lebih sopan.</p><div class="scroll"><table class="stack"><thead><tr><th>Situasi</th><th>Biasa</th><th>Sopan (bisnis)</th></tr></thead><tbody>${[['Meminta sesuatu','Can you send it?','Could you please send it?'],['Menyatakan keinginan','I want a meeting.','I would like to schedule a meeting.'],['Menyetujui','OK.','Certainly.'],['Minta maaf','Sorry for the delay.','I apologize for the delay.'],['Minta segera','ASAP','at your earliest convenience']].map(r=>`<tr><td>${r[0]}</td><td><span class="jp">${r[1]}</span></td><td><span class="jp">${r[2]}</span></td></tr>`).join('')}</tbody></table></div>`:zh()?`<h3>Dari biasa ke sopan</h3><p class="note">Di kantor dan dengan klien, ganti kata sehari-hari dengan versi sopannya.</p><div class="scroll"><table class="stack"><thead><tr><th>Situasi</th><th>Biasa</th><th>Sopan (bisnis)</th></tr></thead><tbody>${[['Menyebut "kamu"','你 · nǐ','您 · nín'],['Perusahaan lawan bicara','你们公司 · nǐmen gōngsī','贵公司 · guì gōngsī'],['Menanyakan nama','你叫什么？ · nǐ jiào shénme?','怎么称呼您？ · zěnme chēnghu nín?'],['Menanyakan "siapa"','谁 · shéi','哪位 · nǎ wèi'],['Minta menunggu','等一下 · děng yíxià','请稍等 · qǐng shāo děng']].map(r=>`<tr><td>${r[0]}</td><td><span class="jp">${r[1]}</span></td><td><span class="jp">${r[2]}</span></td></tr>`).join('')}</tbody></table></div>`
+ :`<h3>Tiga tingkat bahasa sopan</h3><p class="note">Pakai bentuk "hormat" untuk tindakan atasan atau klien, dan bentuk "merendah" untuk tindakan dirimu sendiri.</p><div class="scroll"><table class="stack"><thead><tr><th>Kata dasar</th><th>Sopan (丁寧語)</th><th>Hormat (尊敬語)</th><th>Merendah (謙譲語)</th></tr></thead><tbody>${[['行く · pergi','行きます','いらっしゃいます','参ります'],['言う · berkata','言います','おっしゃいます','申します'],['見る · melihat','見ます','ご覧になります','拝見します'],['する · melakukan','します','なさいます','いたします'],['いる · ada','います','いらっしゃいます','おります']].map(r=>`<tr><td>${r[0]}</td>${r.slice(1).map(c=>`<td><span class="jp">${c}</span></td>`).join('')}</tr>`).join('')}</tbody></table></div>`,
+ org:()=>{const L=en()?[['President / CEO','','Presiden direktur'],['General Manager','','Kepala departemen'],['Section Manager','','Manajer'],['Supervisor','','Supervisor'],['Team Leader','','Team leader lini'],['Operator','','Operator']]:zh()?[['总经理','zǒngjīnglǐ','Presiden direktur'],['部长','bùzhǎng','General Manager'],['科长','kēzhǎng','Manajer'],['主管','zhǔguǎn','Supervisor'],['班长','bānzhǎng','Team leader lini'],['操作工','cāozuògōng','Operator']]:[['社長','shachō','Presiden direktur'],['部長','buchō','General Manager'],['課長','kachō','Manajer'],['係長','kakarichō','Supervisor'],['班長','hanchō','Team leader lini'],['作業者','sagyōsha','Operator']];
+  return`<h3>Tangga jabatan di perusahaan</h3><p class="note">${en()?'Dari atas ke bawah. Di email tulis nama + jabatan di tanda tangan, misalnya Sari Wijaya, Section Manager.':zh()?'Dari atas ke bawah. Panggil dengan marga + jabatan: 王经理 berarti Manajer Wang, 李总 berarti Direktur Li.':'Dari atas ke bawah. Di Jepang, jabatan menggantikan "Pak/Bu": 山田課長 berarti Manajer Yamada.'}</p><div class="ladder">${L.map((r,i)=>`<div style="width:${45+i*11}%" role="button" tabindex="0" data-say="${r[0]}"><b>${r[0]}</b><span>${r[1]?r[1]+' · ':''}${r[2]}</span></div>`).join('')}</div>`},
+ car:()=>`<h3>Diagram mobil interaktif</h3><p class="note">Label pada mobil di bagian atas halaman bisa diketuk untuk melihat arti dan mendengar cara bacanya.</p><button class="btn" id="tocar">Buka diagram mobil</button>`,
+ flow:m=>`<h3>${m.fh}</h3><p class="note">Urutan dari kiri ke kanan. Ketuk kotak untuk mendengar.</p><div class="flow">${m.f.map(s=>{const a=pick3(s[0],s[3],s[5]),b=pick3(s[1],s[4],'');return`<div role="button" tabindex="0" data-say="${a}"><b>${a}</b>${b?`<small>${b}</small>`:''}<em>${s[2]}</em></div>`}).join('')}</div>${m.loop?`<p class="loop">Setelah ${pick3(m.f.at(-1)[0],m.f.at(-1)[3],m.f.at(-1)[5])}, kembali lagi ke ${pick3(m.f[0][0],m.f[0][3],m.f[0][5])}. Siklus ini terus berulang.</p>`:''}`,
+ five:()=>{const F=en()?[['Sort',''],['Set in order',''],['Shine',''],['Standardize',''],['Sustain','']]:zh()?[['整理','zhěnglǐ'],['整顿','zhěngdùn'],['清扫','qīngsǎo'],['清洁','qīngjié'],['素养','sùyǎng']]:[['整理','seiri'],['整頓','seiton'],['清掃','seisō'],['清潔','seiketsu'],['躾','shitsuke']];
+  return`<h3>5S: lima kebiasaan kerja</h3><p class="note">${en()?'Di Indonesia dikenal sebagai 5R. Versi Inggris ini dipakai di audit pabrik global.':zh()?'Di Indonesia dikenal sebagai 5R. Pabrik di Tiongkok sering menambah 安全 (ānquán, keselamatan) menjadi 6S.':'Di Indonesia sering disebut 5R: ringkas, rapi, resik, rawat, rajin.'}</p><div class="five">${F.map(r=>`<div role="button" tabindex="0" data-say="${r[0]}"><b${en()?' style="font-size:clamp(14px,2vw,19px)"':''}>${r[0]}</b>${r[1]?`<small>${r[1]}</small>`:''}</div>`).join('')}</div><div class="fivecap"><span>Ringkas</span><span>Rapi</span><span>Resik</span><span>Rawat</span><span>Rajin</span></div>`},
+ tps:()=>{const T=(j,z,e)=>pick3(j,z,e);
+  const W7=[['作りすぎ','过量生产','Overproduction','Produksi berlebih'],['手待ち','等待','Waiting','Menunggu'],['運搬','搬运','Transportation','Pengangkutan'],['加工そのもの','过度加工','Overprocessing','Proses berlebih'],['在庫','库存','Inventory','Stok berlebih'],['動作','动作','Motion','Gerakan tak perlu'],['不良をつくる','不良品','Defects','Membuat cacat']];
+  return`<h3>Rumah TPS</h3><p class="note">Atap adalah tujuan, dua tiang adalah prinsip utama, fondasi adalah dasarnya. Ketuk istilah untuk mendengar.</p>
+  <div class="house"><div class="roof"><b>Kualitas terbaik · biaya terendah · lead time terpendek</b></div>
+  <div class="pillars"><div role="button" tabindex="0" data-say="${T('ジャスト・イン・タイム','准时化生产','Just in Time')}"><b>${T('ジャスト・イン・タイム','准时化生产','Just in Time')}</b><small>Buat yang perlu, saat perlu, sejumlah yang perlu</small></div><div class="core">${T('人と機械','人与设备','People & machines')}<small>Kaizen setiap hari</small></div><div role="button" tabindex="0" data-say="${T('自働化','自働化','Jidoka')}"><b>${T('自働化','自働化','Jidoka')}</b><small>Berhenti saat abnormal, kualitas dibangun di proses</small></div></div>
+  <div class="base">${[[T('平準化','均衡化生产','Heijunka'),'Perataan'],[T('標準作業','标准作业','Standardized work'),'Kerja standar'],[T('改善','改善','Kaizen'),'Perbaikan']].map(r=>`<div role="button" tabindex="0" data-say="${r[0]}"><b>${r[0]}</b><small>${r[1]}</small></div>`).join('')}</div></div>
+  <h3 style="margin-top:22px">7 pemborosan (七つのムダ)</h3><div class="waste">${W7.map((r,i)=>`<div role="button" tabindex="0" data-say="${T(r[0],r[1],r[2])}"><span>${i+1}</span><b>${T(r[0],r[1],r[2])}</b><small>${r[3]}</small></div>`).join('')}</div>`},
+ mail:()=>{const R=en()?[['Penerima','Mr. Tanaka, Sales Department<br>Sample Parts Co., Ltd.','Nama, divisi, perusahaan'],['Salam pembuka','Dear Mr. Tanaka,<br>I hope this email finds you well.','Yth. Pak Tanaka, semoga Anda sehat'],['Perkenalan diri','This is Sari from the Procurement Department at PT Sample Indonesia.','Saya Sari dari bagian pengadaan PT ...'],['Isi','Please find attached the quotation for next month.','Terlampir penawaran untuk bulan depan'],['Penutup','Please review and let me know if you have any questions.<br>Best regards,','Mohon dicek, kabari jika ada pertanyaan. Salam,'],['Tanda tangan','Sari<br>Procurement Department','Nama dan divisi']]:zh()?[['Penerima','样品零部件有限公司<br>销售部 王经理','Nama perusahaan, divisi, marga + jabatan'],['Salam pembuka','您好！一直以来承蒙关照。','Halo, terima kasih atas kerja samanya selama ini'],['Perkenalan diri','我是PT样品印尼公司采购部的莎莉。','Saya Sari dari bagian pengadaan PT ...'],['Isi','附件是下个月的报价单。','Terlampir penawaran untuk bulan depan'],['Penutup','请查收确认，谢谢！','Mohon dicek, terima kasih'],['Tanda tangan','莎莉（采购部）','Nama dan divisi']]
+  :[['Penerima','株式会社サンプル部品<br>営業部 田中様','Nama perusahaan, divisi, nama + 様'],['Salam pembuka','いつもお世話になっております。','Terima kasih atas kerja samanya selama ini'],['Perkenalan diri','PT サンプル・インドネシアのサリです。','Saya Sari dari PT ...'],['Isi','来月分の見積書を添付いたします。','Saya lampirkan penawaran untuk bulan depan'],['Penutup','ご確認のほど、よろしくお願いいたします。','Mohon untuk dicek'],['Tanda tangan','サリ（購買部）','Nama dan divisi']];
+  return`<h3>Kerangka email bisnis ${LN()}</h3><p class="note">Contoh email ke pemasok. Nama orang dan perusahaan hanya contoh.</p><div class="mail">${R.map(r=>`<div><span>${r[0]}</span><p>${r[1]}<small>${r[2]}</small></p></div>`).join('')}</div>`}
+};
+
+/* module */
+let fl={i:0,show:false,deck:[]},qz=null;
+const open=(id,scroll)=>{S.m=id;save();try{history.replaceState(null,'','#'+id)}catch(e){}drawSteps();drawMod();if(scroll)$('mod').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+const drawMod=()=>{const m=mod(),i=M.indexOf(m);
+ $('modwrap').innerHTML=`<div class="modhead"><span class="big"${en()?' style="font-size:24px"':''}>${IC(m)}</span><div><small>Modul ${i+1} dari ${M.length} · ${TT(m)} · ${LN()}</small><h2>${m.t}</h2></div></div><p class="lead">${zh()&&m.dz?m.dz:en()&&m.de?m.de:m.d}</p><div class="visual">${V[m.v](m)}</div><div class="tabs" role="tablist">${[['learn','Kosakata'],['phr','Kalimat'],['flash','Flashcard'],['quiz','Kuis']].map(t=>`<button role="tab" data-t="${t[0]}" class="${S.tab===t[0]?'on':''}" aria-selected="${S.tab===t[0]}">${t[1]}</button>`).join('')}</div><div id="tab"></div><div class="fbtns" style="justify-content:space-between;margin-top:28px">${i>0?`<button class="btn ghost" data-m="${M[i-1].id}">Modul sebelumnya</button>`:'<span></span>'}${i<M.length-1?`<button class="btn" data-m="${M[i+1].id}">Modul berikutnya: ${M[i+1].t}</button>`:''}</div>`;
+ drawTab()};
+const drawTab=()=>{const m=mod(),T=$('tab');
+ if(S.tab==='learn')T.innerHTML=`<div class="cards">${m.W.map(w=>{const d=D(w),kn=S.known[kk(w)];return`<div class="card${kn?' known':''}"><span class="k">${esc(d.k)}</span>${d.kana?`<span class="kana">${esc(d.kana)}</span>`:''}<span class="ro">${esc(d.r)}</span><span class="m">${esc(w.a)}</span><div class="row"><button class="say" data-say="${esc(sayOf(w))}" aria-label="Dengar ${esc(d.k)}">${SPK}Dengar</button><button class="mark" data-k="${esc(w.k)}" aria-pressed="${!!kn}">${kn?'Sudah hafal':'Tandai hafal'}</button></div></div>`}).join('')}</div>`;
+ if(S.tab==='phr')T.innerHTML=`<div class="phr">${m.P.map(p=>{const j=pick3(p.j,p.zj,p.ej),r=pick3(p.r,p.zr,'');return`<div><p><b>${esc(j)}</b>${r?`<i>${esc(r)}</i>`:''}<span>${esc(p.a)}</span></p><button class="say" data-say="${esc(j)}">${SPK}Dengar</button></div>`}).join('')}</div>`;
+ if(S.tab==='flash'){if(!fl.deck.length||fl.m!==m.id+S.lang){fl={m:m.id+S.lang,i:0,show:false,deck:[...m.W].sort((a,b)=>(!!S.known[kk(a)])-(!!S.known[kk(b)]))}}
+  const w=fl.deck[fl.i],d=D(w);
+  T.innerHTML=`<div class="flash"><p class="cnt">Kartu ${fl.i+1} dari ${fl.deck.length}. Coba ingat artinya, lalu ketuk kartu.</p><button class="fc" id="fc" aria-live="polite"><span class="k">${esc(d.k)}</span>${fl.show?`${d.kana||d.r?`<span class="kana">${esc(d.kana||'')} ${esc(d.r)}</span>`:''}<span class="ans">${esc(w.a)}</span>`:'<span class="hint">Ketuk untuk melihat jawaban</span>'}</button><div class="fbtns"><button class="say" data-say="${esc(sayOf(w))}">${SPK}Dengar</button><button class="btn ghost" id="fNo">Belum ingat</button><button class="btn ok" id="fYes">Sudah ingat</button></div></div>`}
+ if(S.tab==='quiz'){if(!qz||qz.m!==m.id+S.lang)newQuiz();drawQuiz()}
+};
+const newQuiz=()=>{const m=mod();const pool=[...m.W].sort(()=>Math.random()-.5).slice(0,6);
+ qz={m:m.id+S.lang,i:0,score:0,done:false,qs:pool.map((w,i)=>{const others=m.W.filter(x=>x!==w).sort(()=>Math.random()-.5).slice(0,3);return{w,dir:i%2,opts:[w,...others].sort(()=>Math.random()-.5),pick:null}})}};
+const drawQuiz=()=>{const T=$('tab');
+ if(qz.done){T.innerHTML=`<div class="quiz"><p class="cnt">Skor kamu</p><div class="score">${qz.score}/6</div><p class="lead">${qz.score===6?'Sempurna. Semua kata di kuis ini otomatis ditandai hafal.':qz.score>=4?'Bagus. Ulangi kata yang salah di tab Flashcard.':'Pelajari lagi di tab Kosakata, lalu coba lagi.'}</p><button class="btn" id="qAgain">Kuis lagi</button></div>`;return}
+ const q=qz.qs[qz.i];const show=o=>q.dir?esc(D(o).k):esc(o.a);
+ T.innerHTML=`<div class="quiz"><p class="cnt">Soal ${qz.i+1} dari 6 · ${q.dir?'Pilih kata '+LN()+' yang tepat':'Apa artinya?'}</p><div class="qq">${q.dir?esc(q.w.a):esc(D(q.w).k)}</div><div class="opts">${q.opts.map((o,i)=>{let c='';if(q.pick!=null){if(o===q.w)c='right';else if(i===q.pick)c='wrong'}return`<button data-o="${i}" class="${c}" ${q.pick!=null?'disabled':''}>${show(o)}</button>`}).join('')}</div>${q.pick!=null?`<div class="fbtns" style="justify-content:flex-start"><button class="say" data-say="${esc(sayOf(q.w))}">${SPK}${esc(D(q.w).k)}${D(q.w).r?' · '+esc(D(q.w).r):''}</button><button class="btn" id="qNext">${qz.i<5?'Soal berikutnya':'Lihat skor'}</button></div>`:''}</div>`};
+
+/* language */
+const setLang=l=>{S.lang=l;save();document.documentElement.lang=l==='zh'?'zh-Hans':'id';
+ document.querySelectorAll('[data-lang]').forEach(b=>{b.classList.toggle('on',b.dataset.lang===l);b.setAttribute('aria-pressed',b.dataset.lang===l)});
+ $('sub').textContent=l==='zh'?'汽车行业商务中文':l==='en'?'':'自動車業界のビジネス日本語';$('sub').hidden=l==='en';
+ drawCar();drawStats();drawSteps();drawMod()};
+document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>{if(S.lang!==b.dataset.lang){setLang(b.dataset.lang);toast('Sekarang belajar bahasa '+LN())}}));
+
+/* design skin */
+const setSk=k=>{S.sk=k;save();document.documentElement.dataset.sk=k;document.querySelectorAll('[data-sk]').forEach(b=>{if(b.tagName==='BUTTON'){b.classList.toggle('on',b.dataset.sk===k);b.setAttribute('aria-pressed',b.dataset.sk===k)}})};
+setSk('kaca');
+/* events */
+document.addEventListener('click',e=>{
+ const s=e.target.closest('[data-say]');if(s){speak(s.dataset.say);return}
+ const t=e.target.closest('[data-t]');if(t){S.tab=t.dataset.t;save();drawMod();return}
+ const mb=e.target.closest('#modwrap [data-m]');if(mb){open(mb.dataset.m,true);return}
+ const k=e.target.closest('.mark');if(k){const key=S.lang+':'+k.dataset.k;if(S.known[key])delete S.known[key];else S.known[key]=1;save();drawTab();drawSteps();drawStats();return}
+ if(e.target.closest('#tocar')){document.querySelector('.hero').scrollIntoView();return}
+ if(e.target.closest('#fc')){fl.show=!fl.show;drawTab();return}
+ const fy=e.target.closest('#fYes'),fn=e.target.closest('#fNo');
+ if(fy||fn){const w=fl.deck[fl.i];if(fy){S.known[kk(w)]=1;save();drawSteps();drawStats();fl.i++}else{fl.deck.push(fl.deck.splice(fl.i,1)[0]);if(fl.deck.length===1)fl.i++}
+  fl.show=false;if(fl.i>=fl.deck.length){fl.deck=[];toast('Satu putaran selesai. Kartu diacak ulang.')}drawTab();return}
+ const o=e.target.closest('[data-o]');if(o&&qz){const q=qz.qs[qz.i];if(q.pick!=null)return;q.pick=+o.dataset.o;if(q.opts[q.pick]===q.w)qz.score++;drawQuiz();return}
+ if(e.target.closest('#qNext')){qz.i++;if(qz.i>=6){qz.done=true;const m=mod(),bk=S.lang+':'+m.id;S.best[bk]=Math.max(S.best[bk]||0,qz.score);if(qz.score===6)qz.qs.forEach(q=>S.known[kk(q.w)]=1);save();drawSteps();drawStats()}drawQuiz();return}
+ if(e.target.closest('#qAgain')){newQuiz();drawQuiz();return}
+});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('div[data-say]')){e.preventDefault();speak(e.target.dataset.say)}});
+$('go').addEventListener('click',()=>{const m=M.find(m=>pct(m)<100)||M[0];open(m.id,true)});
+
+addEventListener('claude:export',e=>e.detail.setRows('#modwrap',ALL.map(w=>({Modul:w.m.t,Jepang:w.k,Kana:w.kana||w.k,Romaji:w.r,Mandarin:w.zk,Pinyin:w.zp,Inggris:w.en,Arti:w.a}))));
+
+const start=d=>{if(d&&d.m)S.m=d.m;if(d&&d.tab)S.tab=d.tab;if(d&&d.lang)S.lang=d.lang;const h=location.hash.slice(1);if(M.some(m=>m.id===h))S.m=h;setLang(['ja','zh','en'].includes(S.lang)?S.lang:'ja')};
+window.claude?.hot?.snapshot?.(()=>({m:S.m,tab:S.tab,lang:S.lang}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(M.some(m=>m.id===h)&&h!==S.m)open(h,true)});
+if('speechSynthesis' in window)try{speechSynthesis.getVoices()}catch(e){}
+}
+</script>
+</body>
+</html>
